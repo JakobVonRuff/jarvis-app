@@ -1,0 +1,7 @@
+#jarvis{display:none!important}
+#lock{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:var(--bg);transition:opacity .45s}
+#lock.weg{opacity:0;pointer-events:none}
+#lock form{width:min(100%,360px);display:grid;gap:14px;justify-items:center;text-align:center}
+#lock .orb{width:84px;height:84px;margin-bottom:6px}
+#lock h1{font-size:32px;margin:0}#lock p{margin:0;color:var(--dim);min-height:1.4em}
+#lock .field{width:100%;text-align:center;font-size:18px}#lock .btn{width:100%;justify-content:center;min-height:52px;font-size:17px}

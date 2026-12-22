@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Jarvis</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.open-meteo.com; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jarvis"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1b2233">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="web.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<canvas id="fall" aria-hidden="true"></canvas>
+
+<main id="app">
+  <section class="view" id="v-heute" aria-label="Heute"></section>
+  <section class="view" id="v-mails" aria-label="Mails" hidden></section>
+  <section class="view" id="v-plan" aria-label="Plan" hidden></section>
+  <section class="view" id="v-koerper" aria-label="Körper" hidden></section>
+</main>
+
+<nav id="dock" aria-label="Bereiche">
+  <div id="tabs" role="tablist"><i id="blob" aria-hidden="true"></i></div>
+  <button id="jarvis" aria-label="Mit Jarvis sprechen"></button>
+</nav>
+
+<div id="scrim" hidden></div>
+<div id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="sky.js"></script>
+<script src="fall.js"></script>
+<script src="web.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
