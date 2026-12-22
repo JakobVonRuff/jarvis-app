@@ -68,7 +68,7 @@
   const voice = () => { const v = synth.getVoices().filter(x => /^de/i.test(x.lang)); return v.find(x => /premium|enhanced|erweitert|natural|online/i.test(x.name)) || v.find(x => x.default) || v[0] || null; };
   const tts = synth && window.SpeechSynthesisUtterance ? {
     onLine: f => { line = f; return () => { line = null; }; },
-    speak: l => new Promise((ok, no) => { const me = ++run; synth.cancel(); let left = l.length; l.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x.text); u.lang = 'de-DE'; const v = voice(); if (v) u.voice = v; u.onstart = () => me === run && line?.({ line: i, id: x.id }); u.onend = () => { if (!--left && me === run) ok(); }; u.onerror = e => { if (me === run) /cancel|interrupt/.test(e.error) ? ok() : no({ code: e.error }); }; synth.speak(u); }); }),
+    speak: l => new Promise((ok, no) => { const me = ++run; if (synth.speaking || synth.pending) synth.cancel(); if (synth.paused) synth.resume(); let left = l.length; l.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x.text); u.lang = 'de-DE'; const v = voice(); if (v) u.voice = v; u.onstart = () => me === run && line?.({ line: i, id: x.id }); u.onend = () => { if (!--left && me === run) ok(); }; u.onerror = e => { if (me === run) /cancel|interrupt/.test(e.error) ? ok() : no({ code: e.error }); }; synth.speak(u); }); }),
     stop: () => { run++; synth.cancel(); }, pause: () => synth.pause(), resume: () => synth.resume()
   } : null;
   synth?.getVoices();
