@@ -1,4 +1,4 @@
-/* Browser-Version: ersetzt die Claude-Funktionen (Speicher, Stimme, Wetter). Alle Daten kommen verschluesselt und werden nur auf diesem Geraet geoeffnet. */
+/* Browser-Version: ersetzt die Claude-Funktionen (Speicher, Wetter). Alle Daten kommen verschluesselt und werden nur auf diesem Geraet geoeffnet. */
 {
   const LS = { get: k => { try { return JSON.parse(localStorage.getItem('jarvis.web.' + k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('jarvis.web.' + k, JSON.stringify(v)); } catch {} } };
   const bin = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), C = crypto.subtle;
@@ -63,16 +63,6 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && key) load().catch(() => {}); });
   setInterval(() => { if (!document.hidden && key) load().catch(() => {}); }, 6e4);
 
-  /* ---------- Stimme des Geraets ---------- */
-  const synth = window.speechSynthesis; let line = null, run = 0;
-  const voice = () => { const v = synth.getVoices().filter(x => /^de/i.test(x.lang)); return v.find(x => /premium|enhanced|erweitert|natural|online/i.test(x.name)) || v.find(x => x.default) || v[0] || null; };
-  const tts = synth && window.SpeechSynthesisUtterance ? {
-    onLine: f => { line = f; return () => { line = null; }; },
-    speak: l => new Promise((ok, no) => { const me = ++run; if (synth.speaking || synth.pending) synth.cancel(); if (synth.paused) synth.resume(); let left = l.length; l.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x.text); u.lang = 'de-DE'; const v = voice(); if (v) u.voice = v; u.onstart = () => me === run && line?.({ line: i, id: x.id }); u.onend = () => { if (!--left && me === run) ok(); }; u.onerror = e => { if (me === run) /cancel|interrupt/.test(e.error) ? ok() : no({ code: e.error }); }; synth.speak(u); }); }),
-    stop: () => { run++; synth.cancel(); }, pause: () => synth.pause(), resume: () => synth.resume()
-  } : null;
-  synth?.getVoices();
-
   /* ---------- Wetter von Open-Meteo, in die Form gebracht, die die App schon kennt ---------- */
   const W = [[[0, 1], 1, 'Klar'], [[2], 4, 'Leicht bewölkt'], [[3], 7, 'Bewölkt'], [[45, 48], 11, 'Nebel'], [[51, 53, 55, 56, 57], 18, 'Nieselregen'], [[61, 66, 80], 18, 'Leichter Regen'], [[63, 65, 67, 81, 82], 18, 'Regen'], [[71, 77, 85], 22, 'Leichter Schnee'], [[73, 75, 86], 22, 'Schnee'], [[95, 96, 99], 15, 'Gewitter']];
   const wmo = c => W.find(x => x[0].includes(c)) || [0, 7, 'Bewölkt'];
@@ -90,7 +80,7 @@
     return { payload: { dailyForecast: w.daily.time.map((t, i) => ({ date: t, day: { temperature: w.daily.temperature_2m_max[i], icon: wmo(w.daily.weather_code[i])[1] }, night: { temperature: w.daily.temperature_2m_min[i] } })) } };
   } };
 
-  const api = { db: { doc, collection: col }, tts, mcp };
+  const api = { db: { doc, collection: col }, mcp };
   window.claude = { web: true, neu: () => load(true), use: async n => { await ready; return api[n] || null; } };
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
