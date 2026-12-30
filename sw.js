@@ -1,5 +1,5 @@
 // Haelt die App auch ohne Netz bereit. Was eine Versionsnummer traegt, aendert sich nie und kommt sofort aus dem Speicher.
-const V = 'c51dc4abb95f', N = 'jarvis-' + V, B = 'bilder-d9617e6e', KERN = ['./', 'start.js?v=' + V, 'app.json?v=' + V, 'schluessel.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png'], BILDER = ["bilder/erde-nacht.webp", "bilder/erde-sommer.webp", "bilder/erde-winter.webp", "bilder/europa-nacht.webp", "bilder/europa-sommer.webp", "bilder/europa-winter.webp", "bilder/milch.webp", "bilder/mond.webp", "bilder/wolken.webp"];
+const V = '7f3d72f3bb74', N = 'jarvis-' + V, B = 'bilder-d9617e6e', KERN = ['./', 'start.js?v=' + V, 'app.json?v=' + V, 'schluessel.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png'], BILDER = ["bilder/erde-nacht.webp", "bilder/erde-sommer.webp", "bilder/erde-winter.webp", "bilder/europa-nacht.webp", "bilder/europa-sommer.webp", "bilder/europa-winter.webp", "bilder/milch.webp", "bilder/mond.webp", "bilder/wolken.webp"];
 const frisch = f => new Request(f, { cache: 'reload' }), da = async (k, r) => (await caches.open(k)).match(r, k === B ? { ignoreSearch: true } : undefined);
 const merken = async (k, r, a) => { if (a.ok) await (await caches.open(k)).put(r, a.clone()).catch(() => {}); return a; };
 self.addEventListener('install', e => e.waitUntil((async () => {
